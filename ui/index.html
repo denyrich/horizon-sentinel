@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizon Sentinel — AI Agent Trading on HSK Chain</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>🛰️ Horizon Sentinel</h1>
+    <p class="sub">AI agent trading on HSK Chain testnet — TWAP mean-reversion, on-chain risk caps, conversational P&amp;L</p>
+  </div>
+  <div class="badges">
+    <span id="badge-status" class="badge">connecting…</span>
+    <span id="badge-net" class="badge">HSK testnet · chain 133</span>
+  </div>
+</header>
+
+<main>
+  <section class="cards">
+    <div class="card"><label>Spot price</label><div class="big" id="spot">—</div><div class="muted">USDC / HSK</div></div>
+    <div class="card"><label>5-min TWAP</label><div class="big" id="twap">—</div><div class="muted" id="deviation">deviation —</div></div>
+    <div class="card"><label>Vault value</label><div class="big" id="value">—</div><div class="muted">mUSDC</div></div>
+    <div class="card"><label>P&amp;L today</label><div class="big" id="pnl">—</div><div class="muted" id="dayopen">day-open —</div></div>
+    <div class="card"><label>Position</label><div class="big" id="position">—</div><div class="muted" id="entry">entry —</div></div>
+    <div class="card"><label>Last decision</label><div class="decision" id="decision">—</div><div class="muted" id="decision-ts"></div></div>
+  </section>
+
+  <section class="grid">
+    <div class="panel">
+      <h2>Price vs TWAP</h2>
+      <canvas id="chart" width="640" height="220"></canvas>
+      <p class="muted small">The agent buys when spot falls &gt;1.5% below the TWAP and sells when it rises &gt;1.5% above it. TWAP is computed on-chain by HorizonPool from timestamped observations.</p>
+    </div>
+    <div class="panel">
+      <h2>Risk controls</h2>
+      <div class="row"><label>Risk appetite</label>
+        <select id="risk">
+          <option value="conservative">Conservative · 0.5× size</option>
+          <option value="balanced">Balanced · 1.0× size</option>
+          <option value="aggressive">Aggressive · 1.5× size</option>
+        </select>
+      </div>
+      <div class="row"><label>Base trade size (mUSDC)</label>
+        <input id="baseTrade" type="number" min="1" max="50" step="1" value="10">
+      </div>
+      <div class="row"><label>Deviation threshold (bps)</label>
+        <input id="threshold" type="number" min="50" max="1000" step="10" value="150">
+      </div>
+      <div class="row"><label>Stop-loss (bps below entry)</label>
+        <input id="stopLoss" type="number" min="100" max="2000" step="50" value="500">
+      </div>
+      <div class="row buttons">
+        <button id="apply">Apply settings</button>
+        <button id="pauseBtn" class="warn">Pause trading</button>
+      </div>
+      <p class="muted small" id="controlMsg"></p>
+      <h3>On-chain vault caps (hard limits)</h3>
+      <ul class="caps" id="caps"><li>loading…</li></ul>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="panel">
+      <h2>Trade history</h2>
+      <table id="trades"><thead><tr><th>Time</th><th>Action</th><th>Size</th><th>Price</th><th>Tx</th></tr></thead><tbody><tr><td colspan="5">No trades yet.</td></tr></tbody></table>
+    </div>
+    <div class="panel">
+      <h2>Ask Sentinel 💬</h2>
+      <div id="chatLog" class="chat"></div>
+      <div class="chat-input">
+        <input id="chatText" type="text" placeholder="show P&L · pause trading · set max trade 20 · why did you last trade?">
+        <button id="chatSend">Send</button>
+      </div>
+      <p class="muted small">Rule-based answers from live on-chain + agent state. Try: “show P&amp;L”, “what is my position?”, “why did you last trade?”</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Contracts (HSK testnet, chain 133)</h2>
+    <ul class="contracts" id="contracts"><li>Deploy pending — run <code>npm run deploy:testnet</code> after the faucet drip.</li></ul>
+    <p class="muted small">Testnet only. Mock tokens (mHSK / mUSDC) have no real value. Mainnet deployment is intentionally NOT part of this entry — see README.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

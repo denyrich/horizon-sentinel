@@ -1,0 +1,26 @@
+{
+  "name": "horizon-sentinel",
+  "version": "1.0.0",
+  "description": "Horizon Sentinel — AI agent trading on HSK Chain testnet: on-chain risk-capped vault, TWAP mean-reversion signals, conversational P&L UI. HSK Horizon Hackathon, track (a) AI Agent Trading.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:testnet": "hardhat run scripts/deploy.js --network hskTestnet",
+    "agent": "node agent/agent.js",
+    "server": "node agent/server.js"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "^2.1.0",
+    "@nomicfoundation/hardhat-ethers": "^3.1.2",
+    "chai": "^4.4.1",
+    "hardhat": "^2.26.3"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.1.0",
+    "dotenv": "^16.4.7",
+    "ethers": "^6.13.4",
+    "express": "^4.21.2"
+  }
+}

@@ -1,0 +1,1 @@
+{"pollSeconds":20,"twapWindowSeconds":300,"deviationThresholdBps":150,"baseTradeUSDC":10,"minSecondsBetweenTrades":60,"riskAppetite":"balanced","stopLossBps":500}

@@ -1,0 +1,9 @@
+node_modules/
+.env
+artifacts/
+cache/
+agent/state.json
+agent/logs/
+demo/frames/
+.DS_Store
+demo/*.mp4
