@@ -1,0 +1,27 @@
+{
+  "network": "hsk-testnet",
+  "chainId": 133,
+  "rpc": "https://testnet.hsk.xyz",
+  "explorer": "https://testnet-explorer.hsk.xyz",
+  "deployer": "0xAd45C35bEABb3c8C596457C613c16a03D64DB5D8",
+  "contracts": {
+    "mHSK": "0x41425d6dF7D296677a301B76B3bEF2Cd953E4436",
+    "mUSDC": "0x8B70b8381a0B4dcfd4C9509aE181d693f2E2529D",
+    "HorizonPool": "0xE689D0D7d09710Da13503436d56dAF8059DC524b",
+    "HorizonVault": "0xC46304EfF02F64FE309F8948a72E970EdE85aA66"
+  },
+  "seed": {
+    "mHSK": "1000",
+    "mUSDC": "2000",
+    "spotUSDCperHSK": "2.00"
+  },
+  "vaultFundingUSDC": "500",
+  "caps": {
+    "maxTradeUSDC": "50",
+    "maxDailyVolumeUSDC": "200",
+    "maxPositionHSK": "500",
+    "dailyLossLimitBps": 1000
+  },
+  "seedTx": "0x4ab6b6660a4992f80a4094df0a9217231c6c71260b8c40490b1e58baf9cbe8b4",
+  "deployedAt": "2026-12-01T17:38:32.166Z"
+}

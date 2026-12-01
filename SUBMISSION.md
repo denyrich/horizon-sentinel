@@ -1,7 +1,8 @@
 # HSK Horizon Hackathon — Submission Pack (Track (a) AI Agent Trading)
 
-**Status: READY TO SUBMIT except the two human steps below (faucet + GitHub
-repo + video upload). Deadline: Thu 3 Dec 2026, 11:00 WIB.**
+**Status: READY TO SUBMIT except the two human steps below (GitHub
+repo + video upload). Deployed + live-traded on testnet 1 Dec 2026.
+Deadline: Thu 3 Dec 2026, 11:00 WIB.**
 
 ## 1. What to submit
 
@@ -36,7 +37,15 @@ repo + video upload). Deadline: Thu 3 Dec 2026, 11:00 WIB.**
 >
 > Built during the hackathon with original code (Solidity + Hardhat,
 > Node.js + ethers). Verified end-to-end: 9/9 unit tests pass and the agent
-> executed 11 live trades through the vault in rehearsal. Testnet only —
+> executed **14 live trades on HSK testnet through the vault** (7 buys,
+> 7 sells, two full mean-reversion round-trips), ending +14.72 mUSDC
+> (+2.94%) on a 500 mUSDC vault with the deviation back inside the ±1.5%
+> threshold. Live contracts (chain 133): mHSK
+> `0x41425d6dF7D296677a301B76B3bEF2Cd953E4436`, mUSDC
+> `0x8B70b8381a0B4dcfd4C9509aE181d693f2E2529D`, HorizonPool
+> `0xE689D0D7d09710Da13503436d56dAF8059DC524b`, HorizonVault
+> `0xC46304EfF02F64FE309F8948a72E970EdE85aA66` — every trade tx hash is
+> in the repo (`agent/logs/trades.jsonl`). Testnet only —
 > contracts are deployed on HSK testnet (chain 133); a mainnet deployment
 > for Demo Day / prize claim would follow separately if selected.
 
@@ -57,29 +66,25 @@ Muse cannot create accounts. Do this once:
    access token — never paste passwords into chat.)
 3. Confirm the repo page loads and shows the README.
 
-## 4. Human step B — faucet (needed BEFORE the testnet deploy, ~2 min)
+## 4. Human step B — faucet ✅ DONE 1 Dec 2026 (~17:30 UTC)
 
 The deployer is a throwaway testnet-only keypair (`.env`, never Deny's
-wallet). It has 0 testnet HSK and the faucet has a Google reCAPTCHA that
-Muse cannot pass, so a human must click it:
-
-1. Open https://faucet.hsk.xyz
-2. Paste this throwaway address (NOT Deny's wallet):
-   **`0xAd45C35bEABb3c8C596457C613c16a03D64DB5D8`**
-3. Complete the reCAPTCHA, click **"Send Me 1 HSK"** (1 HSK / address / 24h).
-4. Tell Muse (or run `bash scripts/check-faucet.sh` on the VM) — once the
-   balance shows ≥ 0.05 HSK, Muse runs `npm run deploy:testnet`, starts the
-   live agent, captures real testnet tx hashes, and records the demo video.
-
-**Order matters:** faucet → deploy → live agent run (≥30 min of live
-trading for good video footage) → video → submit. Do the faucet NOW; the
-rest is automated after that.
+wallet). **Funded: the faucet dispensed 0.1 HSK, not the 1 HSK its page
+claims** (verified on-chain: `0x16345785d8a0000` = 0.1 HSK at
+`0xAd45C35bEABb3c8C596457C613c16a03D64DB5D8`). That was plenty — the
+whole deploy + seeding + demo moves cost ~0.011 HSK; 0.0888 HSK remains.
+No further faucet action is needed. (If a future re-deploy is ever
+needed: https://faucet.hsk.xyz, paste the throwaway address, complete
+the reCAPTCHA, click "Send Me 1 HSK" — expect 0.1 HSK per claim.)
 
 ## 5. Human step C — demo video (~5 min of clicking)
 
 The video is recorded by Muse with ffmpeg + headless-Chrome screenshots of
-the live dashboard (script: `scripts/make-video.sh`, run after the testnet
-deploy). Upload the resulting `demo/horizon-sentinel-demo.mp4` to YouTube
+the live dashboard (script: `scripts/make-video.py`, run after the testnet
+deploy). **DONE 1 Dec 2026 18:24 UTC:** the FINAL video
+`demo/horizon-sentinel-demo.mp4` was rendered from the live testnet run
+(14 real trades, live dashboard screenshots — NOT the rehearsal draft).
+Upload the resulting `demo/horizon-sentinel-demo.mp4` to YouTube
 as **Unlisted**, copy its URL into the DoraHacks video field. If YouTube
 upload is blocked, use the DoraHacks video-upload option in the form
 instead (check what the form offers when you open it).
@@ -117,9 +122,10 @@ decision, not a surprise.
 | Full agent loop (buy/sell/stop/pause/caps) | ✅ verified in local rehearsal, 11 on-chain trades |
 | Dashboard renders + chat + controls | ✅ verified via headless-Chrome screenshot |
 | HSK testnet RPC live (chain 133, ~1 gwei) | ✅ verified live 1 Dec |
-| Faucet gives 1 HSK / 24h, has reCAPTCHA | ✅ verified from faucet docs + JS bundle |
-| Throwaway key funded | ❌ BLOCKED — needs human faucet click (§4) |
-| Testnet deploy + live tx hashes | ⏳ waits on faucet |
+| Faucet gives 0.1 HSK per claim (page claims 1 HSK — only 0.1 landed), has reCAPTCHA | ✅ verified live 1 Dec — human faucet click DONE, 0.1 HSK received |
+| Throwaway key funded | ✅ 0.1 HSK at deploy; 0.0888 HSK left after deploy + demo moves |
+| Testnet deploy + live tx hashes | ✅ deployed 1 Dec 17:38 UTC — mHSK `0x41425d…4436`, mUSDC `0x8B70b8…2529D`, Pool `0xE689D0…524b`, Vault `0xC46304…aA66`; 14 live trades, all tx hashes in `agent/logs/trades.jsonl` |
+| Live agent run ≥30 min on testnet | ✅ 1 Dec ~17:39–18:23 UTC (restart ~17:52 after a VM/process kill; state preserved, run resumed) — 14 trades, vault +14.72 mUSDC (+2.94%) |
 | Public GitHub repo | ❌ needs human to create (§3) |
-| Demo video (final, testnet footage) | ⏳ waits on testnet deploy |
+| Demo video (final, testnet footage) | ✅ `demo/horizon-sentinel-demo.mp4` rendered 1 Dec ~18:25 UTC from live testnet footage — needs YouTube Unlisted upload (§5) |
 | DoraHacks form fields (exact labels) | unverified — only visible logged in; Deny sees them at submit time |
