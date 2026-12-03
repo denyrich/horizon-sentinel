@@ -11,7 +11,7 @@ Deadline: Thu 3 Dec 2026, 11:00 WIB.**
 | **Title** | Horizon Sentinel — AI Agent Trading with On-Chain Risk Caps |
 | **Track** | (a) AI Agent Trading |
 | **Tagline** | A TWAP mean-reversion trading agent on HSK Chain whose risk limits live on-chain in the vault — the bot cannot exceed them even if it misbehaves. |
-| **GitHub repo** | `https://github.com/<Deny's username>/horizon-sentinel` (create first — see §3) |
+| **GitHub repo** | `https://github.com/denyrich/horizon-sentinel` (create first — see §3) |
 | **Demo video** | YouTube (unlisted) link — see §4 |
 | **Team** | Deny Pratama Putra (registered on DoraHacks via Google, 1 Dec 2026) |
 
@@ -58,7 +58,7 @@ Muse cannot create accounts. Do this once:
    has them).
 2. Then, from `~/workspace/hackathons/hsk-horizon/` on the VM, run:
    ```bash
-   git remote add origin https://github.com/<username>/horizon-sentinel.git
+   git remote add origin https://github.com/denyrich/horizon-sentinel.git
    git push -u origin main
    ```
    (The local repo is already committed on branch `main`. If GitHub asks
