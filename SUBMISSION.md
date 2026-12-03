@@ -12,7 +12,7 @@ Deadline: Thu 3 Dec 2026, 11:00 WIB.**
 | **Track** | (a) AI Agent Trading |
 | **Tagline** | A TWAP mean-reversion trading agent on HSK Chain whose risk limits live on-chain in the vault — the bot cannot exceed them even if it misbehaves. |
 | **GitHub repo** | `https://github.com/denyrich/horizon-sentinel` (create first — see §3) |
-| **Demo video** | YouTube (unlisted) link — see §4 |
+| **Demo video** | YouTube (unlisted): https://youtu.be/AZoXbmq1OLc (uploaded 3 Dec 2026) |
 | **Team** | Deny Pratama Putra (registered on DoraHacks via Google, 1 Dec 2026) |
 
 ## 2. Description (paste into the DoraHacks description field)
